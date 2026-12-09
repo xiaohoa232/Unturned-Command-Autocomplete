@@ -6,9 +6,9 @@
 
 **[下载 0.1.9 测试版安装包](https://github.com/xiaohoa232/Unturned-Command-Autocomplete/releases/download/v0.1.9/Unturned-Command-Autocomplete-0.1.9.zip)** · [查看 0.1.9 发布说明与源码](https://github.com/xiaohoa232/Unturned-Command-Autocomplete/releases/tag/v0.1.9) · [下载 0.1.7 安装包](https://github.com/xiaohoa232/Unturned-Command-Autocomplete/releases/download/v0.1.7/Unturned-Command-Autocomplete-0.1.7.zip) · [下载 0.1.3 安装包](https://github.com/xiaohoa232/Unturned-Command-Autocomplete/releases/download/v0.1.3/Unturned-Command-Autocomplete-0.1.3.zip)
 
-**[创意工坊订阅（0.1.7，需手动安装）](https://steamcommunity.com/sharedfiles/filedetails/?id=3833645617)**
+**[创意工坊订阅（版本见改动说明，需手动安装）](https://steamcommunity.com/sharedfiles/filedetails/?id=3833645617)**
 
-创意工坊提供已编译的 0.1.7。订阅并等待 Steam 下载完成后，退出游戏，将整个 `CommandAutocomplete` 文件夹手动复制到游戏的 `Modules` 目录。GitHub 提供 0.1.9 测试版安装包和源码。
+创意工坊版本以[改动说明](https://steamcommunity.com/sharedfiles/filedetails/changelog/3833645617)为准。订阅并等待 Steam 下载完成后，退出游戏，将整个 `CommandAutocomplete` 文件夹手动复制到游戏的 `Modules` 目录。GitHub 提供 0.1.9 测试版安装包和源码。
 
 > **工坊安装提示：** 仅订阅不会自动启用模组。工坊更新后仍需重新复制安装；取消订阅不会移除已经复制到游戏中的模块。
 
