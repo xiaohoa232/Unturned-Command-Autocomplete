@@ -1,14 +1,16 @@
-﻿$ErrorActionPreference = 'Stop'
+$ErrorActionPreference = 'Stop'
 $topic = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 $src = Join-Path $topic 'src'
 $oldWork = Join-Path $topic 'work'
 $compiler = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 $core = Join-Path $src 'CompletionCore.cs'
+$pinyin = Join-Path $src 'PinyinSearch.cs'
+$pinyinResource = '/resource:' + (Join-Path $src 'Pinyin.tsv') + ',CommandAutocomplete.Pinyin.tsv'
 $placement = Join-Path $src 'PanelPlacement.cs'
 
 function Run-Check([string]$name, [string[]]$sources, [string[]]$testArgs = @()) {
     $exe = Join-Path $PSScriptRoot ($name + '.exe')
-    & $compiler /nologo /optimize+ /target:exe ('/out:' + $exe) @sources
+    & $compiler /nologo /optimize+ /target:exe ('/out:' + $exe) $pinyinResource @sources
     if ($LASTEXITCODE -ne 0) { throw ('Compile failed: ' + $name) }
     & $exe @testArgs | Tee-Object -FilePath (Join-Path $PSScriptRoot ($name + '.txt'))
     if ($LASTEXITCODE -ne 0) { throw ('Check failed: ' + $name) }
@@ -55,4 +57,4 @@ foreach ($pair in @(@{Name='Render';Source=$render},@{Name='Click';Source=$click
     [IO.File]::WriteAllText($file, $pair.Source, $utf8)
     $files += $file
 }
-Run-Check 'browse-and-click' (@($core, $placement, (Join-Path $src 'CandidateViewport.cs')) + $files)
+Run-Check 'browse-and-click' (@($core, $pinyin, $placement, (Join-Path $src 'CandidateViewport.cs')) + $files)

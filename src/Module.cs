@@ -9,7 +9,7 @@ using SDG.Unturned;
 using TMPro;
 using UnityEngine;
 
-[assembly: AssemblyVersion("0.1.9.0")]
+[assembly: AssemblyVersion("0.2.0.0")]
 
 namespace UnturnedCommandAutocomplete
 {
@@ -765,7 +765,8 @@ namespace UnturnedCommandAutocomplete
             string type = kind == Kind.Item ? "物品" : kind == Kind.Vehicle ? "载具" : kind == Kind.Animal ? "动物" : kind == Kind.Quest ? "任务" : "天气";
             string name = string.IsNullOrEmpty(display) ? a.name : display;
             string suffix = !string.IsNullOrEmpty(english) && english != name ? " · " + english : "";
-            var row = new Suggestion(kind, value, type + " · " + name + suffix + "  [" + (a.id == 0 ? a.name : a.id.ToString()) + "]", a.name, name, english, a.name, a.id.ToString(), a.GUID.ToString("N"), a.GUID.ToString());
+            var row = new Suggestion(kind, value, type + " · " + name + suffix + "  [" + (a.id == 0 ? a.name : a.id.ToString()) + "]", a.name, name, english, a.name, a.id.ToString(), a.GUID.ToString("N"), a.GUID.ToString())
+                .WithPinyin(name);
             row.Number = a.id; catalog.Catalog[kind].Add(row);
         }
 

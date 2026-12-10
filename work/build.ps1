@@ -18,8 +18,9 @@ try {
     [IO.Directory]::CreateDirectory($stagedModule) | Out-Null
     $refs = @('Assembly-CSharp.dll','SDG.Glazier.Runtime.dll','UnturnedDat.dll','UnityEngine.CoreModule.dll','UnityEngine.InputLegacyModule.dll','UnityEngine.IMGUIModule.dll','UnityEngine.UI.dll','UnityEngine.UIModule.dll','UnityEngine.UIElementsModule.dll','UnityEngine.TextRenderingModule.dll','Unity.TextMeshPro.dll','com.rlabrecque.steamworks.net.dll','netstandard.dll')
     $arguments = @('/nologo','/target:library','/optimize+','/warn:4','/warnaserror+',('/out:' + $dll))
+    $arguments += '/resource:' + (Join-Path $projectRoot 'src\Pinyin.tsv') + ',CommandAutocomplete.Pinyin.tsv'
     foreach ($reference in $refs) { $arguments += '/reference:' + (Join-Path $managed $reference) }
-    foreach ($source in @('CompletionCore.cs','PanelPlacement.cs','CandidateViewport.cs','Module.cs')) {
+    foreach ($source in @('CompletionCore.cs','PinyinSearch.cs','PanelPlacement.cs','CandidateViewport.cs','Module.cs')) {
         $arguments += Join-Path $projectRoot ('src\' + $source)
     }
     & $compiler $arguments

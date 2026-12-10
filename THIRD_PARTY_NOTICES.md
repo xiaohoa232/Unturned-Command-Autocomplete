@@ -26,6 +26,52 @@ MIT名称来自麻省理工学院（Massachusetts Institute of Technology），�
 
 官方参考内容及其覆盖的派生内容遵循[官方工具包许可](https://raw.githubusercontent.com/SmartlyDressedGames/U3-SDK/master/LICENSE.txt)及相关第三方声明。适用时，应保留上游要求的原始许可与声明；本项目的MIT授权不替代这些条款。另见[官方常见问题](https://docs.smartlydressedgames.com/en/stable/u3-sdk/faq.html)。
 
+## 拼音读音数据
+
+模组内嵌的拼音表由 Unicode 汉字数据库（Unihan）17.0.0 的 `kMandarin` 字段生成。去掉声调，将带分音符的 ü 转为 v，并保留首选读音。数据适用 Unicode License V3。 [原始数据](https://www.unicode.org/Public/17.0.0/ucd/Unihan.zip) · [字段说明](https://www.unicode.org/reports/tr38/tr38-39.html)
+
+```text
+UNICODE LICENSE V3
+
+COPYRIGHT AND PERMISSION NOTICE
+
+Copyright © 1991-2026 Unicode, Inc.
+
+NOTICE TO USER: Carefully read the following legal agreement. BY
+DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR
+SOFTWARE, YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE
+TERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT
+DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of data files and any associated documentation (the "Data Files") or
+software and any associated documentation (the "Software") to deal in the
+Data Files or Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, and/or sell
+copies of the Data Files or Software, and to permit persons to whom the
+Data Files or Software are furnished to do so, provided that either (a)
+this copyright and permission notice appear with all copies of the Data
+Files or Software, or (b) this copyright and permission notice appear in
+associated Documentation.
+
+THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF
+THIRD PARTY RIGHTS.
+
+IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE
+BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES,
+OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
+ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA
+FILES OR SOFTWARE.
+
+Except as contained in this notice, the name of a copyright holder shall
+not be used in advertising or otherwise to promote the sale, use or other
+dealings in these Data Files or Software without prior written
+authorization of the copyright holder.
+```
+
 ## 非官方与商标说明
 
 本项目是独立制作的非官方客户端模组，与Unturned开发商Smartly Dressed Games Ltd.无关联，未获其认可，也不代表该公司提供产品或服务。

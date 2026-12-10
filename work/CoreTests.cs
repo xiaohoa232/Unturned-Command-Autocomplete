@@ -148,6 +148,7 @@ class CoreTests
         string a=commandSession.Cycle("/",false); commandSession.Observe(e,a);
         Check(commandSession.Cycle(a,false)!=a,"command cycling survives applied text");
         PlayerRefreshTests();
+        PinyinTests();
         TeleportTests();
         ReviewRegressionTests();
         var big=new CompletionEngine(); big.Commands.Add(new CommandSpec("give","give","give",""));
@@ -155,6 +156,62 @@ class CoreTests
         var watch=System.Diagnostics.Stopwatch.StartNew(); var many=big.Complete("/give ");watch.Stop();
         Check(many.Total==5000 && many.Rows.Count==CompletionEngine.Limit,"bounded candidate list retains full count");
         Console.WriteLine("RESULT: "+tests+" passed; 5000-entry search "+watch.ElapsedMilliseconds+"ms");
+    }
+
+    static void PinyinTests()
+    {
+        var engine = new CompletionEngine();
+        foreach (string command in new[] { "give", "vehicle", "teleport", "loadout" })
+            engine.Commands.Add(new CommandSpec(command, command, command, ""));
+        engine.Catalog[Kind.Item].Add(new Suggestion(Kind.Item, "363", "物品 · 枫木步枪", "", "枫木步枪", "Maplestrike").WithPinyin("枫木步枪"));
+        engine.Catalog[Kind.Item].Add(new Suggestion(Kind.Item, "10", "物品 · 绿色背包", "", "绿色背包").WithPinyin("绿色背包"));
+        engine.Catalog[Kind.Item].Add(new Suggestion(Kind.Item, "11", "物品 · AK47步枪", "", "AK47步枪").WithPinyin("AK47步枪"));
+        engine.Catalog[Kind.Vehicle].Add(new Suggestion(Kind.Vehicle, "1", "载具 · 越野车", "", "越野车").WithPinyin("越野车"));
+        foreach (object step in engine.AddTeleportLocations(new[] { "欣海市", "银行", "重庆" }, (left, right) => left == right)) { }
+
+        Check(engine.Complete("/give fengmubuqiang").Apply("/give fengmubuqiang", 0) == "/give 363", "full pinyin completes the original item ID");
+        Check(engine.Complete("/give Feng Mu").Rows.Single().Value == "363", "pinyin prefixes accept uppercase and spaces");
+        Check(engine.Complete("/give buqiang").Rows.Any(row => row.Value == "363"), "pinyin matches an interior part of the name");
+        Check(engine.Complete("/give fmbq").Rows.Single().Value == "363", "initials match a Chinese name");
+        Check(engine.Complete("/give fm").Rows.Single().Value == "363", "initials allow prefixes of two letters");
+        Check(engine.Complete("/give f").Rows.Count == 0, "one-letter input does not flood pinyin suggestions");
+        Check(engine.Complete("/give lvs").Rows.Single().Value == "10", "v represents untoned ü");
+        Check(engine.Complete("/give lüs").Rows.Single().Value == "10", "untoned ü is also accepted");
+        Check(engine.Complete("/give AK47BQ").Rows.Single().Value == "11", "initials preserve letters and numbers in mixed names");
+        Check(engine.Complete("/vehicle yyc").Rows.Single().Value == "1", "pinyin searches vehicle names");
+        Check(engine.Complete("/give wupin").Rows.Count == 0, "candidate category is not used as a pinyin alias");
+        Check(engine.Complete("/loadout 2/fmbq").Apply("/loadout 2/fmbq", 0) == "/loadout 2/363", "pinyin respects the active argument");
+        Check(engine.Complete("/teleport xhs").Apply("/teleport xhs", 0) == "/teleport 欣海市", "pinyin teleport inserts the original location name");
+        Check(engine.Complete("/teleport yinhang").Rows.Single().Value == "银行", "common polyphonic word uses the phrase reading");
+        Check(engine.Complete("/teleport chongqing").Rows.Single().Value == "重庆", "common polyphonic place name uses the phrase reading");
+        engine.IsPlayer = name => name == "银行";
+        Check(engine.Complete("/teleport yinhang").Rows.Count == 0, "pinyin does not reintroduce a shadowed teleport destination");
+
+        engine.Catalog[Kind.Item].Add(new Suggestion(Kind.Item, "900", "Workshop_Fengmubuqiang_Kit", ""));
+        engine.Catalog[Kind.Item].Add(new Suggestion(Kind.Item, "901", "fmbq", ""));
+        Check(engine.Complete("/give fengmubuqiang").Rows.Select(row => row.Value).SequenceEqual(new[] { "900", "363" }), "original substring match outranks full pinyin");
+        Check(engine.Complete("/give fmbq").Rows.Select(row => row.Value).SequenceEqual(new[] { "901", "363" }), "original name outranks pinyin initials");
+        Check(engine.Complete("/give 363").Rows.Single().Value == "363", "numeric IDs still match directly");
+        Check(engine.Complete("/give 枫木").Rows.Single().Value == "363", "Chinese spelling still matches directly");
+
+        const int largeCatalogSize = 11000;
+        for (int i = 0; i < largeCatalogSize; i++)
+        {
+            string label = "枫木样本 " + i;
+            engine.Catalog[Kind.Item].Add(new Suggestion(Kind.Item, (10000 + i).ToString(), label, "").WithPinyin(label));
+        }
+        var session = new CompletionSession();
+        const string query = "/give fengmu";
+        session.Observe(engine, query, true);
+        Check(session.Result.IsPending, "large pinyin searches use the background search path");
+        bool ready = System.Threading.SpinWait.SpinUntil(() =>
+        {
+            session.Observe(engine, query, true);
+            return !session.Result.IsPending;
+        }, 5000);
+        Check(ready && session.Result.Total == largeCatalogSize + 2 &&
+            session.Result.Rows.Count == CompletionEngine.Limit && session.Result.Rows[0].Value == "900",
+            "large pinyin search counts all hits and retains the best bounded results");
     }
 
     static void TeleportTests()

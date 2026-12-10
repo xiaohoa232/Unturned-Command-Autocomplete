@@ -16,6 +16,7 @@ namespace UnturnedCommandAutocomplete
         public string Value, Label, Description;
         public string[] Aliases;
         public int Number;
+        private PinyinSearch pinyin;
         public Suggestion(Kind kind, string value, string label, string description, params string[] aliases)
         {
             Kind = kind; Value = value; Label = label; Description = description ?? "";
@@ -43,6 +44,17 @@ namespace UnturnedCommandAutocomplete
                 else if (best > 2 && alias.IndexOf(query, StringComparison.Ordinal) >= 0) best = 2;
             }
             return best;
+        }
+
+        internal Suggestion WithPinyin(string name)
+        {
+            pinyin = PinyinSearch.FromName(name);
+            return this;
+        }
+
+        internal int ScorePinyin(string query)
+        {
+            return pinyin.Score(query);
         }
     }
 
@@ -253,7 +265,7 @@ namespace UnturnedCommandAutocomplete
                     if ((j & 63) == 63) yield return null;
                 }
                 if (!shadowed)
-                    Catalog[Kind.Location].Add(new Suggestion(Kind.Location, name, "地点 · " + name, ""));
+                    Catalog[Kind.Location].Add(new Suggestion(Kind.Location, name, "地点 · " + name, "").WithPinyin(name));
                 yield return null;
             }
         }
@@ -321,6 +333,7 @@ namespace UnturnedCommandAutocomplete
         private static void Search(CompletionResult result, IEnumerable<Suggestion> pool, string input, CancellationToken cancellation)
         {
             string q = Suggestion.Normalize(input);
+            string pinyinQuery = PinyinSearch.NormalizeQuery(q);
             var unique = new Dictionary<SuggestionKey, RankedSuggestion>();
             int order = 0;
             foreach (var row in pool)
@@ -328,6 +341,7 @@ namespace UnturnedCommandAutocomplete
                 int position = order++;
                 if ((position & 255) == 0) cancellation.ThrowIfCancellationRequested();
                 int score = row.Score(q);
+                if (score == 99) score = row.ScorePinyin(pinyinQuery);
                 if (score >= 99) continue;
                 var key = new SuggestionKey(row);
                 var ranked = new RankedSuggestion(row, score, position);

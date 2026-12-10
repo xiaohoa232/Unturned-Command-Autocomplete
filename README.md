@@ -2,13 +2,13 @@
 
 ## 下载与安装
 
-[![查看新版](docs/download-test.svg)](https://github.com/xiaohoa232/Unturned-Command-Autocomplete/releases/tag/v0.1.9)
+[![查看新版](docs/download-test.svg)](https://github.com/xiaohoa232/Unturned-Command-Autocomplete/releases/tag/v0.2.0)
 
-**[下载 0.1.9 测试版安装包](https://github.com/xiaohoa232/Unturned-Command-Autocomplete/releases/download/v0.1.9/Unturned-Command-Autocomplete-0.1.9.zip)** · [查看 0.1.9 发布说明与源码](https://github.com/xiaohoa232/Unturned-Command-Autocomplete/releases/tag/v0.1.9) · [下载 0.1.7 安装包](https://github.com/xiaohoa232/Unturned-Command-Autocomplete/releases/download/v0.1.7/Unturned-Command-Autocomplete-0.1.7.zip) · [下载 0.1.3 安装包](https://github.com/xiaohoa232/Unturned-Command-Autocomplete/releases/download/v0.1.3/Unturned-Command-Autocomplete-0.1.3.zip)
+**[下载 0.2.0 测试版安装包](https://github.com/xiaohoa232/Unturned-Command-Autocomplete/releases/download/v0.2.0/Unturned-Command-Autocomplete-0.2.0.zip)** · [查看 0.2.0 发布说明与源码](https://github.com/xiaohoa232/Unturned-Command-Autocomplete/releases/tag/v0.2.0) · [下载 0.1.9 安装包](https://github.com/xiaohoa232/Unturned-Command-Autocomplete/releases/download/v0.1.9/Unturned-Command-Autocomplete-0.1.9.zip) · [下载 0.1.7 安装包](https://github.com/xiaohoa232/Unturned-Command-Autocomplete/releases/download/v0.1.7/Unturned-Command-Autocomplete-0.1.7.zip) · [下载 0.1.3 安装包](https://github.com/xiaohoa232/Unturned-Command-Autocomplete/releases/download/v0.1.3/Unturned-Command-Autocomplete-0.1.3.zip)
 
 **[创意工坊订阅（版本见改动说明，需手动安装）](https://steamcommunity.com/sharedfiles/filedetails/?id=3833645617)**
 
-创意工坊版本以[改动说明](https://steamcommunity.com/sharedfiles/filedetails/changelog/3833645617)为准。订阅并等待 Steam 下载完成后，退出游戏，将整个 `CommandAutocomplete` 文件夹手动复制到游戏的 `Modules` 目录。GitHub 提供 0.1.9 测试版安装包和源码。
+创意工坊版本以[改动说明](https://steamcommunity.com/sharedfiles/filedetails/changelog/3833645617)为准。订阅并等待 Steam 下载完成后，退出游戏，将整个 `CommandAutocomplete` 文件夹手动复制到游戏的 `Modules` 目录。GitHub 提供 0.2.0 测试版安装包和源码。
 
 > **工坊安装提示：** 仅订阅不会自动启用模组。工坊更新后仍需重新复制安装；取消订阅不会移除已经复制到游戏中的模块。
 
@@ -24,6 +24,8 @@
 
 - **指令补全：**输入 `/` 或 `@` 开头的原版指令，显示可匹配的候选。
 - **名称与编号搜索：**支持当前资源中已有的中文名、英文名、内部名称和编号，不区分英文大小写；中文搜索取决于资源是否提供相应翻译。
+- **拼音搜索**
+  从 0.2.0 起，已有中文名称的资源和地图地点支持无声调全拼和首字母。原名称与编号匹配优先。
 - **参数补全：**按指令识别物品、载具、玩家、地图地点等参数；选中后填入原版指令需要的值。
 - **键盘切换：**光标位于输入末尾且没有选中文字时，按 Tab 填入或切换下一项，按 Shift+Tab 切换上一项。修改文字后重新搜索。
 - **鼠标点选：**左键只填入候选。悬停底纹与 Tab 选中箭头可以同时显示。
@@ -50,7 +52,7 @@
 
 ### 从 GitHub 安装包安装
 
-1. 退出游戏，下载并完整解压 [0.1.9 测试版安装包](https://github.com/xiaohoa232/Unturned-Command-Autocomplete/releases/download/v0.1.9/Unturned-Command-Autocomplete-0.1.9.zip)。
+1. 退出游戏，下载并完整解压 [0.2.0 测试版安装包](https://github.com/xiaohoa232/Unturned-Command-Autocomplete/releases/download/v0.2.0/Unturned-Command-Autocomplete-0.2.0.zip)。
 2. 在Steam库中右键Unturned，选择“管理”→“浏览本地文件”，找到包含 `Unturned.exe` 与 `Unturned_Data` 的游戏目录。
 3. 打开游戏目录下的 `Modules` 文件夹；不存在时新建。升级时，先将旧的整个 `CommandAutocomplete` 文件夹移到 `Modules` 外备份，避免混用版本。
 4. 把解压包中 `Modules` 内的整个 `CommandAutocomplete` 文件夹复制进去。
@@ -86,6 +88,7 @@ Modules/CommandAutocomplete/CommandAutocomplete.module
 |---|---|
 | 输入 `/gi`，按Tab | 补全为 `/Give`；指令名大小写以候选显示为准 |
 | 输入 `/Give maple`，按Tab选择所需物品 | 将搜索词替换为该物品的有效编号 |
+| 输入 `/Give fengmu` 或 `/Give fmbq` | 在已有中文名称的物品里按全拼或首字母搜索 |
 | 输入 `/Give 中文物品名` | 搜索已加载资源中提供该中文名的物品 |
 | 输入 `/Vehicle 名称片段` | 搜索载具候选 |
 | 输入 `/Kick 玩家名片段` | 搜索当前在线玩家，选中后填入Steam玩家编号 |
@@ -105,14 +108,13 @@ Modules/CommandAutocomplete/CommandAutocomplete.module
 
 ## 版本说明
 
-**0.1.9 修复测试版**
+**0.2.0 拼音搜索测试版**
 
-- 鼠标点选候选、使用图钉或拖动候选框后，聊天框恢复焦点时，光标留在文字末尾，可以继续输入。
-- Tab 和 Shift+Tab 只在光标位于末尾且没有选中文字时补全，并跳过已离线的玩家候选。
-- 改进了传送地点的重名处理和多余空格处理，并校验 `/Loadout` 的职业编号。
-- 恢复游戏窗口时，会还原已锁定的候选框位置。
+- 已有中文名的物品、载具等资源和地图地点支持无声调全拼和首字母搜索。
+- 例如 `/give fengmu` 可以搜索枫木系列，`/give fmbq` 可以匹配名称为「枫木步枪」的物品。首字母至少输入两位。
+- 原名称和编号命中优先。选中候选后仍填入原版指令使用的编号或名称。
 
-[查看 0.1.7 发布说明](https://github.com/xiaohoa232/Unturned-Command-Autocomplete/releases/tag/v0.1.7)
+[查看 0.1.9 发布说明](https://github.com/xiaohoa232/Unturned-Command-Autocomplete/releases/tag/v0.1.9)
 
 ## 从源码构建
 
@@ -124,7 +126,9 @@ Modules/CommandAutocomplete/CommandAutocomplete.module
 & '.\work\build.ps1' -GamePath 'C:\Program Files (x86)\Steam\steamapps\common\Unturned'
 ```
 
-构建脚本使用Windows自带的.NET Framework C#编译器。模组输出到 `outputs/CommandAutocomplete-0.1.9/Modules/CommandAutocomplete`，退出游戏后按上面的步骤复制安装。
+构建脚本使用Windows自带的.NET Framework C#编译器。模组输出到 `outputs/CommandAutocomplete-0.2.0/Modules/CommandAutocomplete`，退出游戏后按上面的步骤复制安装。
+
+构建会内嵌仓库中的 `src/Pinyin.tsv`。如需重新生成，请将 [Unihan 17.0.0 数据](https://www.unicode.org/Public/17.0.0/ucd/Unihan.zip) 下载为 `sources/pinyin/Unihan-17.0.0.zip`，再运行 `python work/generate-pinyin-data.py`。读音数据许可见 [第三方声明](THIRD_PARTY_NOTICES.md)。
 
 ## 问题反馈与贡献
 

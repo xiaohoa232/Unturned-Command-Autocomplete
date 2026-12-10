@@ -8,3 +8,4 @@ work/performance/*.generated.cs
 work/browse/*.txt
 work/browse/*.generated.cs
 work/test-results/
+sources/pinyin/Unihan-17.0.0.zip
